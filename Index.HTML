@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>EasyFly - Flight Travel Agency</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050816;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    padding:18px 0;
+}
+
+.navbar-brand{
+    font-size:2rem;
+    font-weight:800;
+    color:#00d9ff !important;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:20px;
+    transition:0.4s;
+    font-weight:500;
+}
+
+.nav-link:hover{
+    color:#00d9ff !important;
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');
+    background-position:center;
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    font-weight:800;
+    animation:fadeDown 1.5s ease;
+}
+
+.hero-content span{
+    color:#00d9ff;
+}
+
+.hero-content p{
+    margin-top:20px;
+    font-size:1.2rem;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero-btn{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    background:#00d9ff;
+    color:black;
+    border-radius:50px;
+    font-weight:700;
+    transition:0.5s;
+    animation:zoomIn 2s ease;
+}
+
+.hero-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px #00d9ff;
+}
+
+/* BOOKING */
+
+.booking-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-top:-70px;
+    position:relative;
+    z-index:10;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.booking-box input,
+.booking-box select{
+    height:55px;
+    border-radius:10px;
+}
+
+.booking-box button{
+    height:55px;
+    border-radius:10px;
+    background:#00d9ff;
+    border:none;
+    font-weight:700;
+}
+
+/* DESTINATIONS */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    font-weight:800;
+}
+
+.section-title p{
+    color:#cfcfcf;
+}
+
+.destination-card{
+    background:#0f172a;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.5s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.destination-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(0,217,255,0.2);
+}
+
+.destination-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.destination-content{
+    padding:25px;
+}
+
+.destination-content h4{
+    font-weight:700;
+}
+
+.price{
+    color:#00d9ff;
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+/* FEATURES */
+
+.features{
+    background:#081120;
+}
+
+.feature-box{
+    text-align:center;
+    padding:40px 25px;
+    background:#0f172a;
+    border-radius:20px;
+    transition:0.5s;
+    height:100%;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    background:#101d35;
+}
+
+.feature-box i{
+    font-size:3rem;
+    color:#00d9ff;
+    margin-bottom:20px;
+}
+
+/* TESTIMONIALS */
+
+.testimonial{
+    background:#0f172a;
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.testimonial:hover{
+    transform:scale(1.03);
+}
+
+.testimonial img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* CONTACT */
+
+.contact{
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1529074963764-98f45c47344b?q=80&w=2070&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.contact input,
+.contact textarea{
+    background:rgba(255,255,255,0.08);
+    border:none;
+    color:white;
+    border-radius:12px;
+    padding:15px;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder{
+    color:#d0d0d0;
+}
+
+.contact button{
+    background:#00d9ff;
+    border:none;
+    padding:14px 40px;
+    border-radius:50px;
+    font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    padding:30px 0;
+    text-align:center;
+}
+
+.social-icons a{
+    color:white;
+    margin:0 10px;
+    font-size:1.3rem;
+    transition:0.4s;
+}
+
+.social-icons a:hover{
+    color:#00d9ff;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:3rem;
+}
+
+.section-title h2{
+    font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="#">EasyFly</a>
+
+<button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navmenu">
+
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a class="nav-link" href="#">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#destinations">Destinations</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#features">Services</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#contact">Contact</a>
+</li>
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Explore The World <br> With <span>EasyFly</span></h1>
+
+<p>
+Luxury flight booking experience with premium destinations,
+modern comfort, and unforgettable travel adventures.
+</p>
+
+<button class="hero-btn">
+Book Your Flight
+</button>
+
+</div>
+
+</section>
+
+<!-- BOOKING -->
+
+<div class="container">
+
+<div class="booking-box">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<input type="text" class="form-control" placeholder="From">
+</div>
+
+<div class="col-md-3">
+<input type="text" class="form-control" placeholder="To">
+</div>
+
+<div class="col-md-2">
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-2">
+<select class="form-select">
+<option>Passengers</option>
+<option>1 Person</option>
+<option>2 Persons</option>
+<option>3 Persons</option>
+</select>
+</div>
+
+<div class="col-md-2">
+<button class="btn w-100">
+Search
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESTINATIONS -->
+
+<section class="py-5 mt-5" id="destinations">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Top Destinations</h2>
+<p>Choose your next dream vacation</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="destination-card">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop">
+
+<div class="destination-content">
+
+<h4>Maldives</h4>
+
+<p>
+Crystal clear waters, luxury resorts and paradise beaches.
+</p>
+
+<div class="price">$1,250</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="destination-card">
+
+<img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=2070&auto=format&fit=crop">
+
+<div class="destination-content">
+
+<h4>Paris</h4>
+
+<p>
+Romantic city lights and unforgettable European adventures.
+</p>
+
+<div class="price">$980</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="destination-card">
+
+<img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?q=80&w=2070&auto=format&fit=crop">
+
+<div class="destination-content">
+
+<h4>Dubai</h4>
+
+<p>
+Modern luxury lifestyle with breathtaking skyline views.
+</p>
+
+<div class="price">$1,540</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features py-5" id="features">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Why Choose Us</h2>
+<p>Experience travel like never before</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature-box">
+
+<i class="fa-solid fa-plane-departure"></i>
+
+<h4>Fast Booking</h4>
+
+<p>
+Book flights in minutes with our seamless system.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-box">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<h4>Safe Travel</h4>
+
+<p>
+Your comfort and security are our top priorities.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-box">
+
+<i class="fa-solid fa-headset"></i>
+
+<h4>24/7 Support</h4>
+
+<p>
+Dedicated travel support whenever you need help.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Traveler Reviews</h2>
+<p>What our clients say about EasyFly</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="testimonial">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h5 class="mt-3">Sophia Williams</h5>
+
+<p>
+“EasyFly gave me the smoothest travel experience ever.”
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="testimonial">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+<h5 class="mt-3">Michael Johnson</h5>
+
+<p>
+“Beautiful interface and excellent booking support.”
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="testimonial">
+
+<img src="https://randomuser.me/api/portraits/women/68.jpg">
+
+<h5 class="mt-3">Emily Carter</h5>
+
+<p>
+“The best luxury travel agency website I’ve used.”
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact py-5" id="contact">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Contact Us</h2>
+<p>Let’s plan your next journey</p>
+</div>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<form>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Your Name">
+</div>
+
+<div class="col-md-6">
+<input type="email" class="form-control" placeholder="Your Email">
+</div>
+
+<div class="col-12">
+<textarea rows="6" class="form-control" placeholder="Your Message"></textarea>
+</div>
+
+<div class="col-12 text-center">
+<button type="submit">
+Send Message
+</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<h3 class="mb-3">EasyFly</h3>
+
+<div class="social-icons mb-3">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+<p>
+© 2026 EasyFly. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
